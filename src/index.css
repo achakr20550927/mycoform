@@ -1,0 +1,224 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  font-family:
+    'Neue Haas Grotesk Display Pro 55 Roman',
+    'Neue Haas Grotesk Text Pro',
+    'Helvetica Neue',
+    Helvetica,
+    Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+  background: #f7f1e6;
+  color: #1f2a1d;
+  scroll-behavior: smooth;
+}
+
+body {
+  overflow-x: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::selection {
+  background: #85ab8b;
+  color: #1f2a1d;
+}
+
+.grain {
+  position: relative;
+}
+
+.grain::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(61, 42, 28, 0.12) 0 1px, transparent 1px),
+    radial-gradient(circle at 75% 45%, rgba(31, 42, 29, 0.09) 0 1px, transparent 1px);
+  background-size: 38px 38px, 54px 54px;
+}
+
+.section-shell {
+  @apply mx-auto w-full max-w-7xl px-4 sm:px-6 lg:px-10;
+}
+
+.glass-card {
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.74);
+  backdrop-filter: blur(18px);
+}
+
+.hero-copy {
+  animation: heroIn 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.hero-product {
+  animation: productIn 1000ms 120ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.premium-media {
+  position: relative;
+  isolation: isolate;
+}
+
+.premium-media::after {
+  content: '';
+  position: absolute;
+  inset: 12px;
+  border-radius: 1.5rem;
+  pointer-events: none;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.28), transparent 36%, rgba(31, 42, 29, 0.12));
+  opacity: 0.82;
+  z-index: 1;
+}
+
+.premium-card {
+  position: relative;
+  overflow: hidden;
+  transition:
+    transform 260ms ease,
+    box-shadow 260ms ease,
+    border-color 260ms ease;
+}
+
+.premium-card::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(135deg, rgba(133, 171, 139, 0.14), transparent 38%),
+    radial-gradient(circle at 100% 0%, rgba(200, 139, 58, 0.14), transparent 36%);
+  opacity: 0;
+  transition: opacity 260ms ease;
+}
+
+.premium-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 26px 80px rgba(31, 42, 29, 0.16);
+}
+
+.premium-card:hover::before {
+  opacity: 1;
+}
+
+.premium-button {
+  position: relative;
+  overflow: hidden;
+}
+
+.premium-button::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  transform: translateX(-120%) skewX(-18deg);
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.24), transparent);
+  transition: transform 700ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.premium-button:hover::after {
+  transform: translateX(120%) skewX(-18deg);
+}
+
+.stat-tile {
+  transition:
+    transform 260ms ease,
+    background 260ms ease,
+    border-color 260ms ease;
+}
+
+.stat-tile:hover {
+  transform: translateY(-5px);
+  background: rgba(255, 255, 255, 0.1);
+  border-color: rgba(133, 171, 139, 0.35);
+}
+
+.reveal {
+  opacity: 0;
+  transform: translateY(28px) scale(0.985);
+  filter: blur(8px);
+  transition:
+    opacity 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 720ms cubic-bezier(0.22, 1, 0.36, 1),
+    filter 720ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  filter: blur(0);
+}
+
+.chart-bar {
+  transform-origin: bottom;
+  animation: rise 900ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes heroIn {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
+    filter: blur(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+    filter: blur(0);
+  }
+}
+
+@keyframes productIn {
+  from {
+    opacity: 0;
+    transform: translateY(34px) scale(0.96);
+    filter: blur(12px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: scaleY(0.2);
+    opacity: 0.3;
+  }
+  to {
+    transform: scaleY(1);
+    opacity: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  body,
+  #root {
+    scroll-behavior: auto;
+  }
+
+  .hero-copy,
+  .hero-product,
+  .chart-bar,
+  .reveal {
+    animation: none;
+    filter: none;
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
